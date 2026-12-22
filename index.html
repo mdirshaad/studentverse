@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDENTVERSE</title>
+<style>
+:root {
+  --bg:#0b1428;
+  --panel:#14213b;
+  --panel2:#1b2d4b;
+  --blue:#38bdf8;
+  --white:#f8fafc;
+  --muted:#a9b8ce;
+  --border:#2b3d5c;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+header {
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  background:#101c35;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo {font-size:23px;font-weight:800;color:var(--blue)}
+header input {
+  width:min(350px,40vw);
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;
+}
+.layout {display:flex;min-height:calc(100vh - 70px)}
+aside {
+  width:220px;
+  padding:20px 12px;
+  background:#101c35;
+  border-right:1px solid var(--border);
+}
+nav button {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  padding:14px;
+  margin:4px 0;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:15px;
+}
+nav button:hover,nav button.active {
+  background:var(--panel2);
+  color:var(--blue);
+}
+main {flex:1;padding:28px;max-width:1100px;margin:auto;width:100%}
+h1 {margin-top:0}
+h2 {font-size:21px}
+p {line-height:1.5}
+.muted {color:var(--muted)}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:17px;
+}
+.hero {
+  padding:35px;
+  border-radius:18px;
+  background:linear-gradient(120deg,#172e50,#123b60);
+  margin-bottom:25px;
+}
+.hero h1 {font-size:34px}
+button.primary {
+  background:var(--blue);
+  color:#071426;
+  font-weight:bold;
+  border:0;
+  padding:11px 16px;
+  border-radius:9px;
+  cursor:pointer;
+}
+button.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:9px;
+  cursor:pointer;
+}
+button.danger {
+  background:#542b3a;
+  color:#ffd8e1;
+  border:1px solid #824054;
+  padding:9px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+button:disabled {opacity:.5;cursor:not-allowed}
+input,textarea,select {
+  width:100%;
+  background:#0d1930;
+  color:white;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:9px;
+  margin:7px 0 13px;
+  font:inherit;
+}
+textarea {min-height:90px;resize:vertical}
+label {color:var(--muted);font-size:14px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.tag {
+  display:inline-block;
+  color:var(--blue);
+  background:#183653;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  margin:4px;
+}
+.avatar {
+  width:45px;height:45px;border-radius:50%;
+  background:#244c70;color:white;
+  display:inline-grid;place-items:center;
+  font-weight:bold;margin-right:10px;
+}
+.row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.post {white-space:pre-wrap;line-height:1.6}
+.hidden {display:none!important}
+hr {border:0;border-top:1px solid var(--border);margin:18px 0}
+.small {font-size:13px;color:var(--muted)}
+footer {text-align:center;color:var(--muted);padding:25px}
+@media(max-width:700px) {
+  .layout {display:block}
+  aside {width:100%;padding:8px;border-right:0}
+  nav {display:flex;overflow-x:auto}
+  nav button {white-space:nowrap;width:auto}
+  main {padding:16px}
+  header {padding:0 12px}
+  .hero h1 {font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">STUDENTVERSE</div>
+  <input id="globalSearch" placeholder="Search students and communities..."
+    oninput="searchEverything()">
+</header>
+
+<div class="layout">
+<aside>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+    <button onclick="showPage('feed',this)">▤ Student Feed</button>
+    <button onclick="showPage('discover',this)">◎ Discover Students</button>
+    <button onclick="showPage('communities',this)">◈ Communities</button>
+    <button onclick="showPage('mycommunities',this)">♧ My Communities</button>
+    <button onclick="showPage('profile',this)">♙ My Profile</button>
+    <button onclick="showPage('connections',this)">♡ Connections</button>
+    <button onclick="showPage('requests',this)">✉ Follow Requests</button>
+    <button onclick="showPage('notifications',this)">♢ Notifications</button>
+    <button onclick="showPage('settings',this)">⚙ Settings</button>
+  </nav>
+</aside>
+
+<main>
+
+<section id="home" class="page">
+  <div class="hero">
+    <span class="tag">YOUR STUDENT COMMUNITY</span>
+    <h1>Your World. Your Community. Your Future.</h1>
+    <p>Discover students, share ideas, learn together and build your future.</p>
+    <button class="primary" onclick="showPage('communities')">Explore Communities</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h2 id="studentCount">3</h2><p class="muted">Demo students</p></div>
+    <div class="card"><h2 id="communityCount">5</h2><p class="muted">Communities</p></div>
+    <div class="card"><h2 id="joinedCount">0</h2><p class="muted">Communities joined</p></div>
+  </div>
+  <h2>Explore STUDENTVERSE</h2>
+  <div class="grid">
+    <div class="card"><h3>Student Feed</h3><p class="muted">See what students are sharing.</p><button class="secondary" onclick="showPage('feed')">Explore</button></div>
+    <div class="card"><h3>Discover Students</h3><p class="muted">Find students with similar interests.</p><button class="secondary" onclick="showPage('discover')">Explore</button></div>
+    <div class="card"><h3>Communities</h3><p class="muted">Join groups and learn together.</p><button class="secondary" onclick="showPage('communities')">Explore</button></div>
+  </div>
+</section>
+
+<section id="feed" class="page hidden">
+  <h1>Student Feed</h1>
+  <div class="card">
+    <h3>Create a post</h3>
+    <textarea id="postText" placeholder="What would you like to share?"></textarea>
+    <button class="primary" onclick="createPost()">Publish Post</button>
+  </div>
+  <div id="feedList"></div>
+</section>
+
+<section id="discover" class="page hidden">
+  <h1>Discover Students</h1>
+  <p class="muted">Explore demo student profiles.</p>
+  <div id="studentList" class="grid"></div>
+</section>
+
+<section id="profile" class="page hidden">
+  <h1>My Student Profile</h1>
+  <div class="card">
+    <div class="row"><div class="avatar">IR</div><div><h2 id="profileHeading">Irshaad</h2><p class="muted">Student member</p></div></div>
+    <hr>
+    <label>Student name</label>
+    <input id="myName" value="Irshaad">
+    <label>College / School</label>
+    <input id="mySchool" placeholder="Your college or school">
+    <label>Course</label>
+    <input id="myCourse" placeholder="Your course">
+    <label>About me</label>
+    <textarea id="myAbout" placeholder="Introduce yourself"></textarea>
+    <label>Skills</label>
+    <input id="mySkills" placeholder="Coding, Editing">
+    <label>Interests</label>
+    <input id="myInterests" placeholder="Technology, Gaming">
+    <button class="primary" onclick="saveProfile()">Save Profile</button>
+  </div>
+</section>
+
+<section id="connections" class="page hidden">
+  <h1>Connections</h1>
+  <div class="card"><h3>Students you follow</h3><div id="followingList"></div></div>
+</section>
+
+<section id="requests" class="page hidden">
+  <h1>Follow Requests</h1>
+  <div class="card"><div id="requestList"></div></div>
+</section>
+
+<section id="notifications" class="page hidden">
+  <h1>Notifications</h1>
+  <div class="card"><div id="notificationList"></div></div>
+</section>
+
+<section id="settings" class="page hidden">
+  <h1>Privacy Settings</h1>
+  <div class="card">
+    <h3>Account visibility</h3>
+    <p class="muted">Choose who can view your student profile.</p>
+    <select id="privacy" onchange="savePrivacy()">
+      <option value="private">Private Account</option>
+      <option value="public">Public Account</option>
+    </select>
+    <p class="small">This is a local demo setting. It does not enforce privacy on a live website.</p>
+  </div>
+</section>
+
+<!-- COMMUNITIES -->
+<section id="communities" class="page hidden">
+  <h1>Student Communities</h1>
+  <p class="muted">Find your people. Share your ideas. Learn together.</p>
+  <div class="card">
+    <h2>Create a Community</h2>
+    <label>Community name</label>
+    <input id="communityName" placeholder="Example: Web Developers Club">
+    <label>Category</label>
+    <select id="communityCategory">
+      <option>Coding</option>
+      <option>Gaming</option>
+      <option>Science</option>
+      <option>Arts & Design</option>
+      <option>Sports</option>
+      <option>Education</option>
+      <option>Other</option>
+    </select>
+    <label>Description</label>
+    <textarea id="communityDescription" placeholder="What is your community about?"></textarea>
+    <button class="primary" onclick="createCommunity()">+ Create Community</button>
+  </div>
+  <h2>Explore Communities</h2>
+  <div id="communityList" class="grid"></div>
+</section>
+
+<section id="mycommunities" class="page hidden">
+  <h1>My Communities</h1>
+  <p class="muted">Communities you have joined or created.</p>
+  <div id="myCommunityList" class="grid"></div>
+</section>
+
+<section id="communityDetail" class="page hidden">
+  <button class="secondary" onclick="showPage('communities')">← Back to Communities</button>
+  <div id="communityDetailContent"></div>
+</section>
+
+<footer>STUDENTVERSE © 2026 · Built for students</footer>
+</main>
+</div>
+
+<script>
+// DEMO DATA
+const students = [
+  {name:"Alex Morgan",course:"Computer Science",school:"Demo College",about:"Interested in coding and technology.",skills:"HTML, CSS",interests:"Coding, Technology",privacy:"public"},
+  {name:"Sam Taylor",course:"Design",school:"Demo Institute",about:"Enjoys creative design.",skills:"Drawing, Design",interests:"Art, Creativity",privacy:"private"},
+  {name:"Jordan Lee",course:"Science",school:"Demo College",about:"Loves science and learning.",skills:"Research",interests:"Science, Space",privacy:"public"}
+];
+
+let profile = JSON.parse(localStorage.getItem("svProfile") || "null") || {
+  name:"Irshaad",school:"",course:"",about:"",skills:"",interests:""
+};
+let privacy = localStorage.getItem("svPrivacy") || "private";
+let following = JSON.parse(localStorage.getItem("svFollowing") || "[]");
+let requests = JSON.parse(localStorage.getItem("svRequests") || "[]");
+let notifications = JSON.parse(localStorage.getItem("svNotifications") || "[]");
+let posts = JSON.parse(localStorage.getItem("svPosts") || "null") || [
+  {author:"Alex Morgan",text:"Welcome to STUDENTVERSE! Let's learn together.",likes:2,comments:[]},
+  {author:"Jordan Lee",text:"What is your favourite science topic?",likes:1,comments:[]}
+];
+let communities = JSON.parse(localStorage.getItem("svCommunities") || "null") || [
+  {id:1,name:"Web Developers Club",category:"Coding",description:"Learn HTML, CSS and JavaScript together.",creator:"Alex Morgan",members:12,joined:false,posts:[],moderator:"Alex Morgan"},
+  {id:2,name:"Gaming Zone",category:"Gaming",description:"A community for gaming discussions.",creator:"Jordan Lee",members:20,joined:false,posts:[],moderator:"Jordan Lee"},
+  {id:3,name:"Science Explorers",category:"Science",description:"Explore science and discoveries.",creator:"Sam Taylor",members:15,joined:false,posts:[],moderator:"Sam Taylor"},
+  {id:4,name:"Creative Studio",category:"Arts & Design",description:"Share creative ideas and artwork.",creator:"Alex Morgan",members:9,joined:false,posts:[],moderator:"Alex Morgan"},
+  {id:5,name:"Sports Club",category:"Sports",description:"Talk about sports and teamwork.",creator:"Jordan Lee",members:18,joined:false,posts:[],moderator:"Jordan Lee"}
+];
+let activeCommunity = null;
+
+function saveAll() {
+  localStorage.setItem("svProfile",JSON.stringify(profile));
+  localStorage.setItem("svPrivacy",privacy);
+  localStorage.setItem("svFollowing",JSON.stringify(following));
+  localStorage.setItem("svRequests",JSON.stringify(requests));
+  localStorage.setItem("svNotifications",JSON.stringify(notifications));
+  localStorage.setItem("svPosts",JSON.stringify(posts));
+  localStorage.setItem("svCommunities",JSON.stringify(communities));
+}
+
+function safe(text) {
+  return String(text ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  renderAll();
+}
+
+function saveProfile() {
+  profile = {
+    name:document.getElementById("myName").value.trim() || "Student",
+    school:document.getElementById("mySchool").value.trim(),
+    course:document.getElementById("myCourse").value.trim(),
+    about:document.getElementById("myAbout").value.trim(),
+    skills:document.getElementById("mySkills").value.trim(),
+    interests:document.getElementById("myInterests").value.trim()
+  };
+  saveAll();
+  alert("Profile saved in this browser!");
+  renderAll();
+}
+
+function savePrivacy() {
+  privacy=document.getElementById("privacy").value;
+  saveAll();
+  alert("Demo privacy setting saved!");
+}
+
+function followStudent(name) {
+  if(following.includes(name)) {
+    following=following.filter(n=>n!==name);
+  } else {
+    const student=students.find(s=>s.name===name);
+    if(student && student.privacy==="private") {
+      if(!requests.includes(name)) requests.push(name);
+      notifications.unshift("Follow request sent to "+name);
+    } else {
+      following.push(name);
+      notifications.unshift("You followed "+name);
+    }
+  }
+  saveAll();renderAll();
+}
+
+function acceptRequest(name) {
+  following.push(name);
+  requests=requests.filter(n=>n!==name);
+  notifications.unshift("You accepted "+name+"'s follow request.");
+  saveAll();renderAll();
+}
+function declineRequest(name) {
+  requests=requests.filter(n=>n!==name);
+  saveAll();renderAll();
+}
+
+function createPost() {
+  const text=document.getElementById("postText").value.trim();
+  if(!text) return alert("Write something first!");
+  posts.unshift({author:profile.name,text,likes:0,comments:[]});
+  document.getElementById("postText").value="";
+  saveAll();renderAll();
+}
+
+function likePost(index) {
+  posts[index].likes++;
+  saveAll();renderAll();
+}
+function commentPost(index) {
+  const value=prompt("Write your comment:");
+  if(value && value.trim()) {
+    posts[index].comments.push(value.trim());
+    saveAll();renderAll();
+  }
+}
+
+// COMMUNITY FEATURES
+function createCommunity() {
+  const name=document.getElementById("communityName").value.trim();
+  const category=document.getElementById("communityCategory").value;
+  const description=document.getElementById("communityDescription").value.trim();
+
+  if(!name || !description) {
+    alert("Please enter a community name and description.");
+    return;
+  }
+  if(communities.some(c=>c.name.toLowerCase()===name.toLowerCase())) {
+    alert("A community with that name already exists.");
+    return;
+  }
+
+  const community={
+    id:Date.now(),
+    name,category,description,
+    creator:profile.name,
+    moderator:profile.name,
+    members:1,
+    joined:true,
+    posts:[]
+  };
+  communities.unshift(community);
+  document.getElementById("communityName").value="";
+  document.getElementById("communityDescription").value="";
+  saveAll();
+  alert("Community created! You are its demo moderator.");
+  renderAll();
+}
+
+function joinCommunity(id) {
+  const c=communities.find(c=>c.id===id);
+  if(!c || c.joined) return;
+  c.joined=true;
+  c.members++;
+  saveAll();renderAll();
+}
+function leaveCommunity(id) {
+  const c=communities.find(c=>c.id===id);
+  if(!c || !c.joined) return;
+  c.joined=false;
+  c.members=Math.max(0,c.members-1);
+  saveAll();renderAll();
+}
+function openCommunity(id) {
+  activeCommunity=id;
+  showPage("communityDetail");
+}
+
+function addCommunityPost() {
+  const c=communities.find(c=>c.id===activeCommunity);
+  const input=document.getElementById("communityPostText");
+  if(!c || !c.joined) return alert("Join this community to post.");
+  const text=input.value.trim();
+  if(!text) return alert("Write a post first.");
+  c.posts.unshift({author:profile.name,text});
+  saveAll();renderAll();
+}
+
+function removeCommunityPost(id,index) {
+  const c=communities.find(c=>c.id===id);
+  if(!c || c.moderator!==profile.name) return;
+  if(confirm("Remove this community post?")) {
+    c.posts.splice(index,1);
+    saveAll();renderAll();
+  }
+}
+
+function renderCommunities() {
+  const list=document.getElementById("communityList");
+  const mine=document.getElementById("myCommunityList");
+  if(!list || !mine) return;
+
+  list.innerHTML=communities.map(c=>`
+    <div class="card">
+      <span class="tag">${safe(c.category)}</span>
+      <h3>${safe(c.name)}</h3>
+      <p class="muted">${safe(c.description)}</p>
+      <p class="small">${c.members} members · Moderator: ${safe(c.moderator)}</p>
+      <button class="secondary" onclick="openCommunity(${c.id})">View Community</button>
+      ${c.joined
+        ? `<button class="danger" onclick="leaveCommunity(${c.id})">Leave</button>`
+        : `<button class="primary" onclick="joinCommunity(${c.id})">Join</button>`}
+    </div>`).join("");
+
+  const joined=communities.filter(c=>c.joined);
+  mine.innerHTML=joined.length ? joined.map(c=>`
+    <div class="card">
+      <span class="tag">${safe(c.category)}</span>
+      <h3>${safe(c.name)}</h3>
+      <p class="muted">${c.members} members</p>
+      <button class="secondary" onclick="openCommunity(${c.id})">Open</button>
+      <button class="danger" onclick="leaveCommunity(${c.id})">Leave</button>
+    </div>`).join("") : `<p class="muted">You haven't joined any communities yet.</p>`;
+
+  document.getElementById("communityCount").textContent=communities.length;
+  document.getElementById("joinedCount").textContent=joined.length;
+}
+
+function renderCommunityDetail() {
+  const area=document.getElementById("communityDetailContent");
+  const c=communities.find(c=>c.id===activeCommunity);
+  if(!c) {area.innerHTML="<p>Community not found.</p>";return;}
+
+  area.innerHTML=`
+    <div class="hero">
+      <span class="tag">${safe(c.category)}</span>
+      <h1>${safe(c.name)}</h1>
+      <p>${safe(c.description)}</p>
+      <p class="small">${c.members} members · Moderator: ${safe(c.moderator)}</p>
+      ${c.joined
+        ? `<button class="danger" onclick="leaveCommunity(${c.id})">Leave Community</button>`
+        : `<button class="primary" onclick="joinCommunity(${c.id})">Join Community</button>`}
+    </div>
+    ${c.joined ? `
+      <div class="card">
+        <h3>Start a discussion</h3>
+        <textarea id="communityPostText" placeholder="Share something with the community..."></textarea>
+        <button class="primary" onclick="addCommunityPost()">Publish</button>
+      </div>` : `<div class="card"><p>Join this community to participate in discussions.</p></div>`}
+    <h2>Community Discussions</h2>
+    ${c.posts.length ? c.posts.map((p,i)=>`
+      <div class="card">
+        <strong>${safe(p.author)}</strong>
+        <p class="post">${safe(p.text)}</p>
+        ${c.moderator===profile.name ? `<button class="danger" onclick="removeCommunityPost(${c.id},${i})">Remove Post</button>` : ""}
+      </div>`).join("") : `<p class="muted">No discussions yet. Be the first to post!</p>`}
+  `;
+}
+
+function renderAll() {
+  const list=document.getElementById("studentList");
+  list.innerHTML=students.map(s=>`
+    <div class="card">
+      <div class="row"><div class="avatar">${safe(s.name[0])}</div><strong>${safe(s.name)}</strong></div>
+      <p class="muted">${safe(s.course)}</p>
+      <p>${safe(s.about)}</p>
+      <span class="tag">${safe(s.privacy)} account</span>
+      <button class="secondary" onclick="followStudent('${safe(s.name)}')">
+        ${following.includes(s.name)?"Unfollow":requests.includes(s.name)?"Request Sent":s.privacy==="private"?"Request to Follow":"Follow"}
+      </button>
+    </div>`).join("");
+
+  document.getElementById("feedList").innerHTML=posts.map((p,i)=>`
+    <div class="card">
+      <strong>${safe(p.author)}</strong>
+      <p class="post">${safe(p.text)}</p>
+      <button class="secondary" onclick="likePost(${i})">♡ Like (${p.likes})</button>
+      <button class="secondary" onclick="commentPost(${i})">Comment (${p.comments.length})</button>
+      ${p.comments.map(c=>`<p class="small">💬 ${safe(c)}</p>`).join("")}
+    </div>`).join("");
+
+  document.getElementById("followingList").innerHTML=following.length
+    ? following.map(n=>`<p>${safe(n)}</p>`).join("")
+    : `<p class="muted">No connections yet.</p>`;
+
+  document.getElementById("requestList").innerHTML=requests.length
+    ? requests.map(n=>`<div class="row"><span>${safe(n)}</span>
+       <button class="primary" onclick="acceptRequest('${safe(n)}')">Accept</button>
+       <button class="danger" onclick="declineRequest('${safe(n)}')">Decline</button></div><hr>`).join("")
+    : `<p class="muted">No follow requests.</p>`;
+
+  document.getElementById("notificationList").innerHTML=notifications.length
+    ? notifications.map(n=>`<p>♢ ${safe(n)}</p>`).join("")
+    : `<p class="muted">No notifications yet.</p>`;
+
+  document.getElementById("profileHeading").textContent=profile.name;
+  document.getElementById("myName").value=profile.name;
+  document.getElementById("mySchool").value=profile.school;
+  document.getElementById("myCourse").value=profile.course;
+  document.getElementById("myAbout").value=profile.about;
+  document.getElementById("mySkills").value=profile.skills;
+  document.getElementById("myInterests").value=profile.interests;
+  document.getElementById("privacy").value=privacy;
+
+  renderCommunities();
+  renderCommunityDetail();
+}
+
+function searchEverything() {
+  const q=document.getElementById("globalSearch").value.toLowerCase();
+  document.querySelectorAll("#communityList .card").forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+  });
+  document.querySelectorAll("#studentList .card").forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>
